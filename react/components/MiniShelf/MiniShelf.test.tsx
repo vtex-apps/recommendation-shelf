@@ -50,12 +50,15 @@ const baseProps = {
 // resolve files outside of the react folder.
 const renderWithIntl = (node: React.ReactElement, locale = 'en') =>
   render(
-    <IntlProvider
-      locale={locale}
-      messages={jest.requireActual(`../../../messages/${locale}.json`)}
-    >
-      {node}
-    </IntlProvider>
+    // Not JSX: the builder's React types reject children on IntlProvider.
+    React.createElement(
+      IntlProvider,
+      {
+        locale,
+        messages: jest.requireActual(`../../../messages/${locale}.json`),
+      },
+      node
+    )
   )
 
 describe('MiniShelf', () => {
