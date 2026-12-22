@@ -1,5 +1,6 @@
 import type { ComponentType, ReactNode } from 'react'
 import React, { useEffect, useMemo, useRef } from 'react'
+import { defineMessages, useIntl } from 'react-intl'
 import ProductSummaryListWithoutQuery from 'vtex.product-summary/ProductSummaryListWithoutQuery'
 import { ExtensionPoint, useTreePath } from 'vtex.render-runtime'
 import type { Product } from 'recommend-bff'
@@ -20,8 +21,12 @@ const ProductList = ProductSummaryListWithoutQuery as ComponentType<any>
 const ADD_BUTTON_SELECTOR =
   '.vtex-flex-layout-0-x-flexCol--rec-mini-shelf-action button'
 
-// TODO: internationalize this message together with the other MiniShelf strings.
-const getAddButtonLabel = (productName: string) => `Add ${productName} to cart`
+const messages = defineMessages({
+  addToCart: {
+    id: 'store/recommendation-mini-shelf.add-to-cart',
+    defaultMessage: 'Add {productName} to cart',
+  },
+})
 
 /**
  * Renders the products through the `product-summary` block declared directly
@@ -41,18 +46,21 @@ export function MiniShelfProductList({
     () =>
       function MiniShelfProductSummary(props: Record<string, unknown>) {
         const rootRef = useRef<HTMLDivElement>(null)
-        const product = props.product as Product | undefined
+        const intl = useIntl()
+        const productName = (props.product as Product | undefined)?.productName
+        const addButtonLabel = productName
+          ? intl.formatMessage(messages.addToCart, { productName })
+          : undefined
 
         useEffect(() => {
           const root = rootRef.current
-          const productName = product?.productName
 
-          if (!root || !productName) return
+          if (!root || !addButtonLabel) return
 
           const setAccessibleName = () => {
             const button = root.querySelector(ADD_BUTTON_SELECTOR)
 
-            button?.setAttribute('aria-label', getAddButtonLabel(productName))
+            button?.setAttribute('aria-label', addButtonLabel)
           }
 
           setAccessibleName()
@@ -62,10 +70,10 @@ export function MiniShelfProductList({
           observer.observe(root, { childList: true, subtree: true })
 
           return () => observer.disconnect()
-        }, [product])
+        }, [addButtonLabel])
 
         return (
-          <div ref={rootRef} className={styles.productSummary}>
+          <div ref={rootRef} className={styles.miniShelfProductSummary}>
             <ExtensionPoint
               id="product-summary"
               treePath={treePath}

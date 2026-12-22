@@ -1,29 +1,48 @@
-.container {
+/*
+ * The VTEX IO builder does not hash class names: every stylesheet of this app
+ * shares the same `vtex-recommendation-shelf-2-x-*` namespace. Keep the
+ * `miniShelf` prefix so these rules never mix with another component's (the
+ * skeleton also has a `.container` and a `.title`).
+ */
+.miniShelf {
   position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0.5rem 1rem;
+}
+
+/*
+ * Anchors the carousel arrows. It sits inside the container's padding, so the
+ * arrows stay aligned with the title even when a theme changes that padding.
+ */
+.miniShelfBody {
+  position: relative;
+}
+
+.miniShelfProductSummary {
   width: 100%;
 }
 
-.productSummary {
-  width: 100%;
-}
-
-.toggle {
+.miniShelfToggle {
   display: flex;
   align-items: center;
   justify-content: flex-start;
   gap: 0.5rem;
-  width: calc(100% - 96px);
+  /* The arrows take 68px (28px + 12px gap + 28px), plus 8px to separate them */
+  width: calc(100% - 76px);
+  /* The 8px above already separate the icon from the arrows */
+  padding-right: 0;
   box-sizing: border-box;
   height: 40px;
   min-height: 40px;
   text-align: left;
 }
 
-.collapsed .toggle {
+.miniShelfCollapsed .miniShelfToggle {
   width: 100%;
 }
 
-.title {
+.miniShelfTitle {
   min-width: 0;
   overflow: hidden;
   font-weight: 600;
@@ -32,17 +51,17 @@
   white-space: nowrap;
 }
 
-.icon {
+.miniShelfIcon {
   flex-shrink: 0;
   transition: transform 0.2s ease;
 }
 
-.iconCollapsed {
+.miniShelfIconCollapsed {
   transform: rotate(180deg);
 }
 
 /* Collapsed state is a thin bar that stays above the Mini-Cart total */
-.collapsed {
+.miniShelfCollapsed {
   position: sticky;
   bottom: 0;
   z-index: 1;
@@ -60,14 +79,14 @@
  * keeps the loading image the same size as the loaded one, and the alt text
  * is hidden so it never flashes inside the card.
  */
-.container :global(.vtex-product-summary-2-x-image--rec-mini-shelf) {
+.miniShelf :global(.vtex-product-summary-2-x-image--rec-mini-shelf) {
   display: block;
   aspect-ratio: 1 / 1;
   font-size: 0;
   color: transparent;
 }
 
-.container :global(.vtex-product-summary-2-x-nameContainer--rec-mini-shelf) {
+.miniShelf :global(.vtex-product-summary-2-x-nameContainer--rec-mini-shelf) {
   padding-top: 0;
   padding-bottom: 0;
   margin: 0;
@@ -79,7 +98,7 @@
  * only, because it strips the legacy `display: -webkit-box` and
  * `-webkit-box-orient` that line clamping needs.
  */
-.container :global(.vtex-product-summary-2-x-nameWrapper--rec-mini-shelf) {
+.miniShelf :global(.vtex-product-summary-2-x-nameWrapper--rec-mini-shelf) {
   /* autoprefixer: off */
   display: -webkit-box;
   min-width: 0;
@@ -91,18 +110,18 @@
   -webkit-box-orient: vertical;
 }
 
-.container :global(.vtex-product-summary-2-x-brandName--rec-mini-shelf) {
+.miniShelf :global(.vtex-product-summary-2-x-brandName--rec-mini-shelf) {
   font-size: 0.875rem;
   line-height: 1.25;
   font-weight: 500;
 }
 
-.container :global(.vtex-product-price-1-x-sellingPriceValue--rec-mini-shelf) {
+.miniShelf :global(.vtex-product-price-1-x-sellingPriceValue--rec-mini-shelf) {
   font-size: 1rem;
   font-weight: 600;
 }
 
-.container :global(.vtex-flex-layout-0-x-flexCol--rec-mini-shelf-info) {
+.miniShelf :global(.vtex-flex-layout-0-x-flexCol--rec-mini-shelf-info) {
   min-width: 0;
 }
 
@@ -112,7 +131,7 @@
  * button; the "+" is drawn with inherited borders so it uses that same color
  * without the app having to know it.
  */
-.container
+.miniShelf
   :global(.vtex-flex-layout-0-x-flexCol--rec-mini-shelf-action)
   button {
   position: relative;
@@ -130,16 +149,16 @@
   background-color: transparent;
 }
 
-.container
+.miniShelf
   :global(.vtex-flex-layout-0-x-flexCol--rec-mini-shelf-action)
   button:hover {
   background-color: rgba(0, 0, 0, 0.06);
 }
 
-.container
+.miniShelf
   :global(.vtex-flex-layout-0-x-flexCol--rec-mini-shelf-action)
   button::before,
-.container
+.miniShelf
   :global(.vtex-flex-layout-0-x-flexCol--rec-mini-shelf-action)
   button::after {
   content: '';
@@ -153,14 +172,14 @@
   transform: translate(-50%, -50%);
 }
 
-.container
+.miniShelf
   :global(.vtex-flex-layout-0-x-flexCol--rec-mini-shelf-action)
   button::after {
   transform: translate(-50%, -50%) rotate(90deg);
 }
 
 /* Hide the "+" text glyph (kept in the DOM for assistive technologies) */
-.container
+.miniShelf
   :global(.vtex-flex-layout-0-x-flexCol--rec-mini-shelf-action)
   :global(.vtex-button__label) {
   padding: 0;
@@ -171,13 +190,13 @@
 /*
  * Carousel arrows live in the header, next to the title. The slider container
  * is made static so its absolutely positioned arrows anchor to the MiniShelf
- * container instead of to the slider.
+ * body instead of to the slider.
  */
-.container :global(.vtex-slider-layout-0-x-sliderLayoutContainer) {
+.miniShelf :global(.vtex-slider-layout-0-x-sliderLayoutContainer) {
   position: static;
 }
 
-.container :global(.vtex-slider-layout-0-x-sliderArrows) {
+.miniShelf :global(.vtex-slider-layout-0-x-sliderArrows) {
   /* Vertically centered on the 40px header, regardless of the arrow's own size */
   top: 20px;
   bottom: auto;
@@ -192,27 +211,27 @@
   border-radius: 50%;
 }
 
-.container :global(.vtex-slider-layout-0-x-sliderLeftArrow) {
-  right: 55px;
+.miniShelf :global(.vtex-slider-layout-0-x-sliderLeftArrow) {
+  right: 40px;
   left: auto;
 }
 
-.container :global(.vtex-slider-layout-0-x-sliderRightArrow) {
-  right: 15px;
+.miniShelf :global(.vtex-slider-layout-0-x-sliderRightArrow) {
+  right: 0;
 }
 
-.container :global(.vtex-slider-layout-0-x-sliderArrows):disabled {
+.miniShelf :global(.vtex-slider-layout-0-x-sliderArrows):disabled {
   opacity: 0.35;
   cursor: default;
 }
 
 /* Spacing and thin divider between product cards */
-.container :global(.vtex-slider-layout-0-x-slide) {
+.miniShelf :global(.vtex-slider-layout-0-x-slide) {
   border-right: 1px solid rgba(0, 0, 0, 0.1);
   box-sizing: border-box;
 }
 
-.container :global(.vtex-slider-layout-0-x-slide:last-child) {
+.miniShelf :global(.vtex-slider-layout-0-x-slide:last-child) {
   border-right: 0;
 }
 
@@ -225,13 +244,13 @@
  * 84% / (2/3) = 126%. The layout clips at 100%, so only the start of the next
  * card shows. To change the first card width W, use W * 1.5 below.
  */
-.container :global(.vtex-slider-layout-0-x-sliderLayoutContainer) {
+.miniShelf :global(.vtex-slider-layout-0-x-sliderLayoutContainer) {
   /* Keep the track on the left so the previous card never shows */
   justify-content: flex-start;
   overflow: hidden;
 }
 
-.container :global(.vtex-slider-layout-0-x-sliderTrackContainer) {
+.miniShelf :global(.vtex-slider-layout-0-x-sliderTrackContainer) {
   /* The parent is a flex row: without `flex: none` the 126% would shrink back to 100% */
   flex: none;
   width: 126%;

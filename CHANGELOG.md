@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+### Added
+
+- `recommendation-mini-shelf`: English, Spanish, and Portuguese translations for the collapse/expand and add-to-cart accessible names, and for the block name and description in Site Editor.
+
+### Fixed
+
+- `recommendation-mini-shelf`: the title uses all the space up to the carousel arrows and ends with an ellipsis when it still doesn't fit, and the arrows are vertically centered with it. Styles from the loading skeleton were leaking into the shelf.
+
 ## [2.25.2] - 2026-10-27
 
 ### Fixed
